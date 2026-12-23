@@ -1,14 +1,30 @@
 # Data Center Engineering Lab
 
-**Hands-on portfolio | Linux · Zabbix · NetBox · Grafana · SCADA**
+**Ayoub Zemouri · Electromechanical Engineer**
 
-A personal learning and engineering portfolio documenting reproducible experiments in infrastructure monitoring, asset management, network services, industrial protocols and troubleshooting.
+I hold an MSc in Electromechanical Engineering and have worked with medical imaging equipment and data center infrastructure. In this personal lab, I use Linux and Zabbix to investigate service failures and test how monitoring behaves during recovery.
 
-> **Evidence policy:** This repository distinguishes planned work from completed, tested projects. All infrastructure is personal or simulated. No employer or client infrastructure is documented here.
+[Case studies](#case-studies) · [Lab roadmap](docs/ROADMAP.md) · [Security operations track](docs/ROADMAP.md#security-operations-track)
 
-## Verified lab work
-- **[Case Study 001 — Zabbix service recovery and VM diagnostics](02-zabbix/case-study-001-service-recovery.md):** Restored and enabled the Zabbix Server service; diagnosed Windows-hypervisor-backed VirtualBox execution. **Service recovery verified; CPU timing root cause unresolved.**
-- **[Case Study 002 — CPU monitoring and automatic recovery](02-zabbix/case-study-002-cpu-trigger-recovery.md):** Created a custom 15% CPU trigger, ran bounded load tests, verified a Warning event at 15:00:35 and automatic recovery at 15:01:24 on 12 November 2026. **Completed.**
+## Case studies
+
+| Investigation | What I verified | What remains open |
+| --- | --- | --- |
+| [CPU alert and automatic recovery](02-zabbix/case-study-002-cpu-trigger-recovery.md) | A 15% CPU threshold triggered a warning at 15:00:35. Zabbix cleared it 49 seconds later at 15:01:24. | External notifications were outside the test scope. |
+| [Zabbix service recovery](02-zabbix/case-study-001-service-recovery.md) | I restored the server service and enabled it at startup. | The cause of the VM timing issue remains unresolved. |
+
+## Lab architecture
+
+```mermaid
+flowchart TD
+    A["Windows 11 host"] --> B["VirtualBox"]
+    B --> C["Ubuntu Server 24.04"]
+    C --> D["Zabbix 7.0"]
+    D --> E["CPU threshold alert"]
+    E --> F["Recovery recorded in event history"]
+```
+
+All examples use personal or simulated infrastructure. No employer or client systems are included.
 
 ## Objectives
 - Administer and troubleshoot Ubuntu Linux services.
@@ -41,7 +57,8 @@ Each completed project should contain: objective, architecture, prerequisites, r
 ## Security and confidentiality
 Never commit credentials, tokens, private keys, production IP addresses, employer documentation or sensitive screenshots. Use synthetic data and review every file before publication. See [security guidance](docs/SECURITY.md).
 
-## Certifications
-Certification preparation and exam results are separate from practical projects. Only earned certifications with verifiable credentials will be listed as completed.
+## Current studies
 
-_Last updated: 12 November 2026._
+I am preparing for CompTIA Security+ and Cisco CCNA. Zabbix Certified Specialist training is scheduled for January 2027. My next security project will use sample event logs to practise KQL and incident reporting.
+
+_Last updated 23 December 2026._
